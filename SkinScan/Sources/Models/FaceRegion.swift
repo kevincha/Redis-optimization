@@ -13,4 +13,33 @@ enum FaceRegion: String, CaseIterable, Identifiable, Equatable {
     case chin = "Chin"
 
     var id: String { rawValue }
+
+    /// Stable key used when talking to the analysis API.
+    var apiKey: String {
+        switch self {
+        case .overall: return "overall"
+        case .tZone: return "t_zone"
+        case .cheeks: return "cheeks"
+        case .forehead: return "forehead"
+        case .chin: return "chin"
+        }
+    }
+
+    /// Map a key returned by the API (tolerant of common variants) to a case.
+    init?(apiKey: String) {
+        switch apiKey.lowercased().replacingOccurrences(of: "-", with: "_") {
+        case "overall", "face", "all", "whole_face":
+            self = .overall
+        case "t_zone", "tzone":
+            self = .tZone
+        case "cheeks", "cheek":
+            self = .cheeks
+        case "forehead":
+            self = .forehead
+        case "chin", "jaw", "jawline":
+            self = .chin
+        default:
+            return nil
+        }
+    }
 }

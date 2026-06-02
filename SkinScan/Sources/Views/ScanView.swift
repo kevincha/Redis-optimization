@@ -7,10 +7,15 @@ import SwiftUI
 /// unavailable. Drives `ScanViewModel` and presents results in a sheet.
 struct ScanView: View {
     @StateObject private var camera = CameraManager()
-    @StateObject private var viewModel = ScanViewModel()
+    // Recognition runs through OpenAI's multimodal API. The key is resolved at
+    // analyze-time from the Keychain (Settings) or Info.plist.
+    @StateObject private var viewModel = ScanViewModel(
+        analyzer: OpenAISkinAnalyzer(apiKeyProvider: DefaultAPIKeyProvider())
+    )
 
     @State private var photoItem: PhotosPickerItem?
     @State private var showDisclaimerInfo = false
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -22,6 +27,14 @@ struct ScanView: View {
             .navigationTitle("SkinScan")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Settings")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showDisclaimerInfo = true
@@ -39,6 +52,9 @@ struct ScanView: View {
             .onDisappear { camera.stop() }
             .sheet(isPresented: $showDisclaimerInfo) {
                 NavigationStack { DisclaimerView(mode: .info) }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
             }
             .sheet(isPresented: resultBinding, onDismiss: viewModel.reset) {
                 if case let .result(result) = viewModel.state {

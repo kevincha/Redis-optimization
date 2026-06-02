@@ -15,6 +15,39 @@ enum SkinCondition: String, CaseIterable, Identifiable, Equatable {
 
     var id: String { rawValue }
 
+    /// Stable, lowercase key used when talking to the analysis API. (The
+    /// `rawValue` is a display string and may change; this key is contractual.)
+    var apiKey: String {
+        switch self {
+        case .acne: return "acne"
+        case .oiliness: return "oiliness"
+        case .dryness: return "dryness"
+        case .redness: return "redness"
+        case .darkSpots: return "dark_spots"
+        case .clear: return "clear"
+        }
+    }
+
+    /// Map a key returned by the API (tolerant of common synonyms) to a case.
+    init?(apiKey: String) {
+        switch apiKey.lowercased().replacingOccurrences(of: "-", with: "_") {
+        case "acne", "breakouts", "texture", "blemishes":
+            self = .acne
+        case "oiliness", "oily", "shine", "sebum":
+            self = .oiliness
+        case "dryness", "dry", "dull", "dullness", "dehydration":
+            self = .dryness
+        case "redness", "red", "irritation", "inflammation":
+            self = .redness
+        case "dark_spots", "darkspots", "hyperpigmentation", "uneven_tone", "uneven":
+            self = .darkSpots
+        case "clear", "balanced", "normal", "healthy", "none":
+            self = .clear
+        default:
+            return nil
+        }
+    }
+
     /// SF Symbol used to represent the category in the UI.
     var systemImage: String {
         switch self {

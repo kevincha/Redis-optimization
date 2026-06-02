@@ -36,8 +36,8 @@ struct DisclaimerView: View {
                     text: "Please see a licensed dermatologist or other qualified professional about any concern, new or changing spot, or persistent symptom."
                 )
                 disclaimerPoint(
-                    icon: "lock.shield",
-                    text: "Your photo is analyzed **entirely on your device**. Nothing is uploaded or stored."
+                    icon: "network",
+                    text: "To analyze your skin, your photo is **sent to OpenAI's API** over a secure connection and processed there. Only scan yourself, or someone who has clearly agreed."
                 )
 
                 if mode == .firstRun {

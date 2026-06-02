@@ -101,7 +101,7 @@ private struct FindingCard: View {
                     .foregroundStyle(.secondary)
             }
 
-            ForEach(finding.condition.observations, id: \.self) { note in
+            ForEach(finding.displayObservations, id: \.self) { note in
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "circle.fill")
                         .font(.system(size: 5))

@@ -36,6 +36,10 @@ targets:
         NSPhotoLibraryUsageDescription: >-
           SkinScan can analyze a photo you choose from your library instead of using
           the camera.
+        # Optional: bake an OpenAI key in at build time. Leave empty to instead
+        # enter the key in the app's Settings (stored in the Keychain). See
+        # Config/Secrets.example.xcconfig and the README.
+        OPENAI_API_KEY: "$(OPENAI_API_KEY)"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kevincha.skinscan

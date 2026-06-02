@@ -11,6 +11,9 @@ xcuserdata/
 SkinScan.xcodeproj/
 Resources/Info.plist
 
+# Secrets — never commit a real API key. Copy Secrets.example.xcconfig to this.
+Config/Secrets.xcconfig
+
 # macOS
 .DS_Store
 
