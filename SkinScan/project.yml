@@ -1,0 +1,69 @@
+name: SkinScan
+options:
+  bundleIdPrefix: com.kevincha
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  SkinScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    resources:
+      - path: Resources/Assets.xcassets
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: SkinScan
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: >-
+          SkinScan uses the front camera to capture a photo of your face so it can
+          highlight visible skin characteristics like shine, redness, and texture.
+        NSPhotoLibraryUsageDescription: >-
+          SkinScan can analyze a photo you choose from your library instead of using
+          the camera.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kevincha.skinscan
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_PREVIEWS: YES
+
+  SkinScanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/SkinScanTests
+    dependencies:
+      - target: SkinScan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kevincha.skinscan.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  SkinScan:
+    build:
+      targets:
+        SkinScan: all
+        SkinScanTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SkinScanTests
